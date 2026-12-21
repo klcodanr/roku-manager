@@ -22,11 +22,13 @@ export const startServer = ({
   enforcer,
   eventLog,
   auth,
+  host,
 }: {
   roku: RokuService;
   store: Store;
   enforcer: Enforcer;
   eventLog: EventLog;
+  host?: string;
   auth: {
     DISABLE_AUTH: boolean;
     AUTH_USER: string;
@@ -90,7 +92,12 @@ export const startServer = ({
   // Serve assets normally and fall back to the app shell for client-side routes.
   app.get("/assets/*", serveStatic({ root: publicRoot }));
   app.get("*", serveStatic({ root: publicRoot, path: "/index.html" }));
-  serve({ fetch: app.fetch, port: Number(process.env.PORT || 3000) }, (info) =>
-    logger.info({ port: info.port }, "Roku Manager server started"),
+  serve(
+    {
+      fetch: app.fetch,
+      port: Number(process.env.PORT || 3000),
+      ...(host ? { hostname: host } : {}),
+    },
+    (info) => logger.info({ port: info.port }, "Roku Manager server started"),
   );
 };

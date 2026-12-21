@@ -6,6 +6,7 @@ import { noEntityErrorSchema } from "./error";
 const root = dirname(fileURLToPath(import.meta.url));
 
 const config = z.object({
+  HOST: z.string().optional(),
   DISCOVERY_INTERVAL_MS: z.coerce.number().default(21_600_000),
   ENFORCEMENT_INTERVAL_MS: z.coerce.number().default(15_000),
   ENFORCEMENT_RECHECK_DELAY_MS: z.coerce.number().default(1_000),
