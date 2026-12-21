@@ -93,6 +93,7 @@ The most useful settings are:
 | Variable | Default | Description |
 | --- | --- | --- |
 | `PORT` | `3000` | HTTP port |
+| `HOST` | Unset | Optional bind address; leave unset to preserve the server's default, or use `127.0.0.1` when a local reverse proxy is the only entry point |
 | `DISABLE_AUTH` | `false` | Set to `true` to disable Basic Auth; only use on a trusted network |
 | `AUTH_USER` | `admin` | Basic Auth username |
 | `AUTH_PASSWORD` | `change-me` | Basic Auth password; change this before exposing the service |

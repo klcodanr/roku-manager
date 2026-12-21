@@ -20,7 +20,13 @@ const event = (index) => ({
 
 test("reads a large event history without overflowing the call stack", async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), "roku-manager-events-"));
-  const fileName = `${Buffer.from(deviceId).toString("base64url")}-2026-11-03.log`;
+  const now = new Date();
+  const date = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+  const fileName = `${Buffer.from(deviceId).toString("base64url")}-${date}.log`;
   const count = 200_000;
   await fs.writeFile(
     path.join(directory, fileName),
